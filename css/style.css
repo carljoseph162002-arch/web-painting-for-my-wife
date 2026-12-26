@@ -1,0 +1,420 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #57313a,
+        #26151d 65%,
+        #150d12
+    );
+
+    color: #f6dcd1;
+    font-family: 'Playfair Display', serif;
+    min-height: 100vh;
+}
+
+/* WELCOME SCREENS */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: radial-gradient(
+        circle at center,
+        #633443,
+        #301923 65%,
+        #170d13
+    );
+
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear .7s ease;
+}
+
+.card {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: #351e29;
+    border: 1px solid #c98b99;
+    border-radius: 25px;
+
+    box-shadow: 0 20px 70px #0008;
+}
+
+.big-heart {
+    font-size: 70px;
+    color: #f5a8bb;
+    animation: heartbeat 1.5s infinite;
+}
+
+.small-title {
+    color: #e7a7b3;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin: 20px 0;
+}
+
+.card h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 9vw, 75px);
+    color: #f5b6c3;
+    font-weight: normal;
+}
+
+.card h2 {
+    font-size: 23px;
+    color: #ffe1df;
+    margin: 15px 0;
+}
+
+.message {
+    color: #edcdd0;
+    line-height: 2;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+.flowers {
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.yes-btn,
+.no-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 14px auto;
+
+    padding: 16px 25px;
+    border-radius: 35px;
+
+    cursor: pointer;
+    transition: .3s;
+
+    font-family: 'Playfair Display', serif;
+}
+
+.yes-btn {
+    border: none;
+    background: linear-gradient(135deg, #f3b1c0, #c66b87);
+    color: #351923;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.yes-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 25px #f3a5bc55;
+}
+
+.no-btn {
+    background: transparent;
+    border: 1px solid #b98291;
+    color: #eac5ce;
+}
+
+.no-btn:hover {
+    background: #58313e;
+}
+
+.footer-text {
+    color: #c99a9f;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+.celebration {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.crying-cat {
+    font-size: 100px;
+    margin-bottom: 15px;
+    animation: sad 2s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes sad {
+    50% { transform: translateY(8px); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN WEBSITE */
+
+#mainWebsite {
+    display: none;
+}
+
+nav {
+    min-height: 80px;
+    padding: 15px 4%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: #170d12e8;
+    border-bottom: 1px solid #b27a7a55;
+}
+
+.logo {
+    font-family: 'Great Vibes', cursive;
+    color: #eaa0aa;
+    font-size: 30px;
+}
+
+.nav-links a {
+    color: #f6dcd1;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.nav-links a:hover {
+    color: #eaa0aa;
+}
+
+.main {
+    max-width: 1700px;
+    min-height: 90vh;
+    margin: auto;
+    padding: 30px 2%;
+
+    display: grid;
+    grid-template-columns: .8fr 2.5fr .8fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.left {
+    text-align: center;
+}
+
+.left h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 5vw, 75px);
+    color: #eaa0aa;
+    font-weight: normal;
+}
+
+.divider {
+    font-size: 25px;
+    color: #eaa0aa;
+    margin: 20px 0;
+}
+
+.left p {
+    font-style: italic;
+    line-height: 1.9;
+    color: #eacac4;
+    margin: 20px 0;
+}
+
+.love-note {
+    padding: 22px;
+    background: #e7a0a9;
+    color: #44242b;
+    border: 3px double #8e5961;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.books {
+    margin-top: 35px;
+}
+
+.books div {
+    padding: 10px;
+    background: linear-gradient(90deg, #58352e, #25151b);
+    border-bottom: 2px solid #b78658;
+    font-family: 'Great Vibes', cursive;
+    font-size: 23px;
+    color: #e8b17c;
+}
+
+/* LARGE BORDERLESS PAINTING */
+
+.portrait-section {
+    width: 100%;
+    text-align: center;
+}
+
+.portrait-section img {
+    display: block;
+    width: 100%;
+    height: 850px;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    filter: drop-shadow(0 15px 25px #0008);
+    transition: opacity .4s;
+}
+
+.caption {
+    color: #e9bfc0;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 15px;
+}
+
+.gallery {
+    background: #321c27cc;
+    border: 1px solid #bd858b;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #eaa0aa;
+    margin-bottom: 20px;
+}
+
+#galleryImages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.thumbnail {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: 2px solid #d69da2;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.thumbnail:hover {
+    transform: scale(1.04);
+}
+
+.upload-btn {
+    display: block;
+    padding: 13px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #e9a4ad, #b85d77);
+    border-radius: 25px;
+    color: #351a24;
+    cursor: pointer;
+}
+
+#upload {
+    display: none;
+}
+
+.about {
+    max-width: 750px;
+    padding: 70px 25px;
+    margin: auto;
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #eaa0aa;
+    font-weight: normal;
+}
+
+.about p {
+    font-style: italic;
+    line-height: 2;
+    margin: 20px 0;
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #eaa0aa;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #e5bfc0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    border-top: 1px solid #bd858b44;
+}
+
+/* MOBILE */
+
+@media(max-width: 950px) {
+    nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        gap: 35px;
+        padding: 25px 18px;
+    }
+
+    .portrait-section {
+        order: 1;
+    }
+
+    .left {
+        order: 2;
+    }
+
+    .gallery {
+        order: 3;
+    }
+
+    .portrait-section img {
+        height: auto;
+        max-height: 750px;
+    }
+
+    .card {
+        padding: 35px 20px;
+    }
+}
